@@ -269,6 +269,8 @@ def call_two(number, answer):
 
 def write_entry():
     receipt = RECEIPT_FILE.read_text(encoding="utf-8")
+    if not (1 <= len(receipt) <= 400) or not receipt.strip():
+        raise SystemExit("receipt.txt is not a whole receipt of 1 to 400 characters")
     out = Path("/output/entry.txt")
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
